@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi primer curso virtual</title>
+
+<style>
+:root {
+  --azul: #17365d;
+  --azul-claro: #eaf2fc;
+  --verde: #16805d;
+  --fondo: #f3f6fb;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--fondo);
+  margin: 0;
+  color: #253247;
+  line-height: 1.6;
+}
+header {
+  background: var(--azul);
+  color: white;
+  padding: 38px 20px;
+  text-align: center;
+}
+header h1 { margin: 0; }
+header p { margin-bottom: 0; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: #102b4b;
+  gap: 8px;
+  padding: 12px;
+}
+nav button {
+  width: auto;
+  background: transparent;
+  color: white;
+  border: 1px solid #71829b;
+}
+nav button:hover, nav button.activo {
+  background: #315780;
+}
+main {
+  max-width: 980px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+section.pagina { display: none; }
+section.pagina.visible { display: block; }
+
+.tarjeta {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #00000012;
+}
+h2, h3 { color: var(--azul); }
+button {
+  background: var(--azul);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  cursor: pointer;
+  margin: 5px 0;
+  font-size: 15px;
+}
+button:hover { background: #28588c; }
+button:focus-visible, input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d08d20;
+  outline-offset: 3px;
+}
+input[type="text"], textarea {
+  width: 100%;
+  border: 1px solid #aeb9c7;
+  border-radius: 6px;
+  padding: 12px;
+  font: inherit;
+}
+textarea { min-height: 110px; }
+.opcion {
+  display: block;
+  padding: 11px;
+  margin: 8px 0;
+  border: 1px solid #d6dfeb;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.opcion:hover { background: var(--azul-claro); }
+.opcion input { margin-right: 9px; }
+.barra {
+  height: 17px;
+  background: #dce4ed;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#avance {
+  height: 100%;
+  width: 0;
+  background: var(--verde);
+  transition: width .3s;
+}
+.mensaje {
+  background: #e8f5ee;
+  border-left: 4px solid var(--verde);
+  padding: 13px;
+  margin-top: 15px;
+}
+.nota {
+  background: #fff5da;
+  padding: 12px;
+  border-left: 4px solid #bd8414;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #556174;
+}
+@media(max-width:600px) {
+  header { padding: 25px 14px; }
+  .tarjeta { padding: 18px; }
+  nav button { flex: 1 1 42%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>MI PRIMER CURSO VIRTUAL</h1>
+  <p>Aprendiendo con herramientas digitales</p>
+  <p>Ejemplo educativo desarrollado con GitHub Pages</p>
+</header>
+
+<nav aria-label="Navegación del curso">
+  <button onclick="mostrar('inicio')" id="btn-inicio">
+    Inicio
+  </button>
+  <button onclick="mostrar('unidad1')" id="btn-unidad1">
+    Unidad 1
+  </button>
+  <button onclick="mostrar('unidad2')" id="btn-unidad2">
+    Unidad 2
+  </button>
+  <button onclick="mostrar('unidad3')" id="btn-unidad3">
+    Unidad 3
+  </button>
+  <button onclick="mostrar('evaluacion')" id="btn-evaluacion">
+    Evaluación
+  </button>
+</nav>
+
+<main>
+
+<section id="inicio" class="pagina visible">
+  <div class="tarjeta">
+    <h2>Bienvenidos al curso</h2>
+    <p>
+      Este curso es un ejemplo práctico de cómo
+      transformar un diseño instruccional en una
+      página educativa publicada en internet.
+    </p>
+    <p>
+      Encontrarás contenidos, actividades,
+      ejercicios y una evaluación interactiva.
+    </p>
+
+    <h3>Objetivo de aprendizaje</h3>
+    <p>
+      Reconocer herramientas digitales que
+      contribuyen al diseño y desarrollo de
+      experiencias educativas virtuales.
+    </p>
+
+    <h3>Metodología</h3>
+    <p>
+      Aprendizaje autónomo mediante lectura,
+      actividades prácticas y evaluación formativa.
+    </p>
+
+    <button onclick="mostrar('unidad1')">
+      Comenzar el curso
+    </button>
+  </div>
+
+  <div class="tarjeta">
+    <h3>Mi progreso</h3>
+    <div class="barra" role="progressbar"
+         aria-label="Progreso del curso"
+         aria-valuemin="0" aria-valuemax="100"
+         aria-valuenow="0" id="barraProgreso">
+      <div id="avance"></div>
+    </div>
+    <p id="porcentaje">0% completado</p>
+    <p class="nota">
+      Esta demostración guarda el progreso
+      únicamente en este navegador.
+      No registra calificaciones oficiales.
+    </p>
+  </div>
+</section>
+
+<section id="unidad1" class="pagina">
+  <div class="tarjeta">
+    <h2>Unidad 1. Educación virtual</h2>
+
+    <h3>¿Qué es la educación virtual?</h3>
+    <p>
+      Es una modalidad educativa que utiliza
+      tecnologías digitales para facilitar
+      procesos de enseñanza y aprendizaje,
+      mediante recursos, actividades y
+      comunicación en entornos virtuales.
+    </p>
+
+    <h3>Características</h3>
+    <ul>
+      <li>Acceso a contenidos digitales.</li>
+      <li>Flexibilidad de tiempo y espacio.</li>
+      <li>Interacción entre participantes.</li>
+      <li>Aprendizaje autónomo.</li>
+      <li>Evaluación y retroalimentación.</li>
+    </ul>
+
+    <h3>Actividad de reflexión</h3>
+    <p>
+      ¿Qué ventajas puede ofrecer la educación
+      virtual en tu contexto académico?
+    </p>
+
+    <textarea id="reflexion1"
+      placeholder="Escribe tu reflexión aquí...">
+    </textarea>
+
+    <button onclick="guardarReflexion()">
+      Guardar mi reflexión
+    </button>
+
+    <p id="mensaje1" role="status"></p>
+  </div>
+</section>
+
+<section id="unidad2" class="pagina">
+  <div class="tarjeta">
+    <h2>Unidad 2. Diseño instruccional</h2>
+
+    <h3>Concepto</h3>
+    <p>
+      El diseño instruccional es un proceso
+      sistemático que permite planear experiencias
+      de aprendizaje mediante objetivos,
+      contenidos, actividades, recursos y
+      estrategias de evaluación.
+    </p>
+
+    <h3>Elementos principales</h3>
+    <ul>
+      <li>Identificación de necesidades.</li>
+      <li>Resultados de aprendizaje.</li>
+      <li>Organización de contenidos.</li>
+      <li>Actividades de aprendizaje.</li>
+      <li>Recursos educativos.</li>
+      <li>Evaluación.</li>
+    </ul>
+
+    <h3>Actividad interactiva</h3>
+    <p>
+      ¿Cuál elemento permite establecer
+      lo que aprenderá el estudiante?
+    </p>
+
+    <label class="opcion">
+      <input type="radio" name="actividad2" value="a">
+      El color de la página
+    </label>
+
+    <label class="opcion">
+      <input type="radio" name="actividad2" value="b">
+      El resultado de aprendizaje
+    </label>
+
+    <label class="opcion">
+      <input type="radio" name="actividad2" value="c">
+      El nombre del repositorio
+    </label>
+
+    <button onclick="validarUnidad2()">
+      Verificar respuesta
+    </button>
+
+    <p id="mensaje2" role="status"></p>
+  </div>
+</section>
+
+<section id="unidad3" class="pagina">
+  <div class="tarjeta">
+    <h2>Unidad 3. Herramientas digitales</h2>
+
+    <h3>ChatGPT</h3>
+    <p>
+      Puede apoyar la organización de contenidos,
+      la elaboración de actividades y la
+      generación de código para un curso virtual.
+      Los resultados deben revisarse
+      pedagógica y técnicamente.
+    </p>
+
+    <h3>GitHub Pages</h3>
+    <p>
+      Permite publicar sitios web estáticos
+      desarrollados con HTML, CSS y JavaScript.
+    </p>
+
+    <h3>Supabase</h3>
+    <p>
+      Ofrece servicios de autenticación,
+      bases de datos y almacenamiento
+      que pueden complementar una página web.
+    </p>
+
+    <h3>Actividad práctica</h3>
+    <p>
+      Haz clic para confirmar que comprendiste
+      la función principal de las tres herramientas.
+    </p>
+
+    <button onclick="completarUnidad3()">
+      Completar actividad
+    </button>
+
+    <p id="mensaje3" role="status"></p>
+  </div>
+</section>
+
+<section id="evaluacion" class="pagina">
+  <div class="tarjeta">
+    <h2>Evaluación final</h2>
+    <p>
+      Selecciona una respuesta para cada pregunta.
+      Cada respuesta correcta equivale a un punto.
+    </p>
+
+    <form id="formEvaluacion">
+
+      <fieldset>
+        <legend>
+          1. ¿Qué permite publicar GitHub Pages?
+        </legend>
+        <label class="opcion">
+          <input type="radio" name="p1" value="a">
+          Sitios web estáticos
+        </label>
+        <label class="opcion">
+          <input type="radio" name="p1" value="b">
+          Bases de datos privadas
+        </label>
+        <label class="opcion">
+          <input type="radio" name="p1" value="c">
+          Servidores de correo
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>
+          2. ¿Cuál es un elemento del
+          diseño instruccional?
+        </legend>
+        <label class="opcion">
+          <input type="radio" name="p2" value="a">
+          El número de visitas de la página
+        </label>
+        <label class="opcion">
+          <input type="radio" name="p2" value="b">
+          Los resultados de aprendizaje
+        </label>
+        <label class="opcion">
+          <input type="radio" name="p2" value="c">
+          La contraseña de GitHub
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>
+          3. ¿Qué servicio ofrece Supabase?
+        </legend>
+        <label class="opcion">
+          <input type="radio" name="p3" value="a">
+          Diseño de diapositivas
+        </label>
+        <label class="opcion">
+          <input type="radio" name="p3" value="b">
+          Edición de videos
+        </label>
+        <label class="opcion">
+          <input type="radio" name="p3" value="c">
+          Base de datos y autenticación
+        </label>
+      </fieldset>
+
+      <button type="submit">
+        Calificar evaluación
+      </button>
+    </form>
+
+    <div id="resultado" role="status"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Curso virtual demostrativo |
+  Elaborado con HTML, CSS y JavaScript
+</footer>
+
+<script>
+const claveProgreso = "demo_curso_progreso_v1";
+
+let progreso = {
+  unidad1: false,
+  unidad2: false,
+  unidad3: false,
+  evaluacion: false
+};
+
+try {
+  const guardado = JSON.parse(
+    localStorage.getItem(claveProgreso)
+  );
+  if (guardado && typeof guardado === "object") {
+    for (const clave of Object.keys(progreso)) {
+      progreso[clave] = guardado[clave] === true;
+    }
+  }
+} catch (error) {
+  console.warn("No se recuperó el progreso.", error);
+}
+
+function mostrar(id) {
+  document.querySelectorAll(".pagina")
+    .forEach(p => p.classList.remove("visible"));
+
+  document.getElementById(id)
+    .classList.add("visible");
+
+  document.querySelectorAll("nav button")
+    .forEach(b => b.classList.remove("activo"));
+
+  const boton = document.getElementById("btn-" + id);
+  if (boton) boton.classList.add("activo");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function guardarProgreso() {
+  try {
+    localStorage.setItem(
+      claveProgreso,
+      JSON.stringify(progreso)
+    );
+  } catch (error) {
+    console.warn("No se pudo guardar.", error);
+  }
+  actualizarBarra();
+}
+
+function actualizarBarra() {
+  const total = Object.keys(progreso).length;
+  const completadas =
+    Object.values(progreso).filter(Boolean).length;
+  const porcentaje =
+    Math.round(completadas / total * 100);
+
+  document.getElementById("avance").style.width =
+    porcentaje + "%";
+
+  document.getElementById("porcentaje").textContent =
+    porcentaje + "% completado";
+
+  document.getElementById("barraProgreso")
+    .setAttribute("aria-valuenow", porcentaje);
+}
+
+function guardarReflexion() {
+  const respuesta =
+    document.getElementById("reflexion1").value.trim();
+
+  if (!respuesta) {
+    document.getElementById("mensaje1").textContent =
+      "Escribe primero tu reflexión.";
+    return;
+  }
+
+  try {
+    localStorage.setItem(
+      "demo_reflexion1", respuesta
+    );
+  } catch (error) {
+    document.getElementById("mensaje1").textContent =
+      "No se pudo almacenar la reflexión.";
+    return;
+  }
+
+  progreso.unidad1 = true;
+  guardarProgreso();
+
+  document.getElementById("mensaje1").textContent =
+    "Reflexión guardada en este navegador.";
+}
+
+function validarUnidad2() {
+  const seleccion = document.querySelector(
+    'input[name="actividad2"]:checked'
+  );
+
+  const mensaje = document.getElementById("mensaje2");
+
+  if (!seleccion) {
+    mensaje.textContent = "Selecciona una respuesta.";
+    return;
+  }
+
+  if (seleccion.value === "b") {
+    mensaje.textContent =
+      "¡Correcto! El resultado de aprendizaje " +
+      "orienta el proceso formativo.";
+
+    progreso.unidad2 = true;
+    guardarProgreso();
+  } else {
+    mensaje.textContent =
+      "Respuesta incorrecta. Revisa el concepto " +
+      "de diseño instruccional e intenta nuevamente.";
+  }
+}
+
+function completarUnidad3() {
+  progreso.unidad3 = true;
+  guardarProgreso();
+
+  document.getElementById("mensaje3").textContent =
+    "Actividad marcada como completada.";
+}
+
+document.getElementById("formEvaluacion")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const respuestas = {
+      p1: "a",
+      p2: "b",
+      p3: "c"
+    };
+
+    let correctas = 0;
+
+    for (const [pregunta, correcta]
+      of Object.entries(respuestas)) {
+
+      const seleccion = document.querySelector(
+        'input[name="' + pregunta + '"]:checked'
+      );
+
+      if (!seleccion) {
+        document.getElementById("resultado")
+          .textContent = "Responde todas las preguntas.";
+        return;
+      }
+
+      if (seleccion.value === correcta) {
+        correctas++;
+      }
+    }
+
+    const nota = (correctas / 3 * 5).toFixed(2);
+
+    progreso.evaluacion = true;
+    guardarProgreso();
+
+    document.getElementById("resultado").innerHTML =
+      '<div class="mensaje">' +
+      '<h3>Resultado de evaluación</h3>' +
+      '<p>Respuestas correctas: ' + correctas +
+      ' de 3</p>' +
+      '<p>Calificación: ' + nota + ' / 5.00</p>' +
+      '<p>Evaluación formativa de ejemplo.</p>' +
+      '</div>';
+  });
+
+try {
+  const texto = localStorage.getItem("demo_reflexion1");
+  if (texto) {
+    document.getElementById("reflexion1").value = texto;
+  }
+} catch (error) {
+  console.warn("No se pudo recuperar la reflexión.");
+}
+
+actualizarBarra();
+mostrar("inicio");
+</script>
+
+</body>
+</html>
